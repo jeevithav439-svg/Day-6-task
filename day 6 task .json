@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Cart Design</title>
+
+<style>
+*{
+        margin:0;
+            padding:0;
+                box-sizing:border-box;
+                    font-family:Arial,sans-serif;
+}
+
+body{
+        min-height:100vh;
+            background:linear-gradient(135deg,#ff9966,#ff5e62);
+                padding:30px;
+}
+
+.heading{
+        text-align:center;
+            color:white;
+                margin-bottom:30px;
+}
+
+.heading h1{
+        font-size:40px;
+}
+
+.cart-box{
+        font-size:22px;
+            margin-top:10px;
+}
+
+.container{
+        display:flex;
+            flex-wrap:wrap;
+                justify-content:center;
+                    gap:25px;
+}
+
+.card{
+        width:320px;
+            background:rgba(255,255,255,0.15);
+                backdrop-filter:blur(12px);
+                    border-radius:25px;
+                        overflow:hidden;
+                            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+                                transition:0.4s;
+}
+
+.card:hover{
+        transform:translateY(-10px);
+}
+
+.card img{
+        width:100%;
+            height:220px;
+                object-fit:cover;
+}
+
+.content{
+        padding:20px;
+            color:white;
+}
+
+.tag{
+        display:inline-block;
+            background:white;
+                color:#ff5e62;
+                    padding:6px 12px;
+                        border-radius:20px;
+                            font-size:12px;
+                                font-weight:bold;
+                                    margin-bottom:10px;
+}
+
+.content h2{
+        margin-bottom:10px;
+}
+
+.content p{
+        margin-bottom:15px;
+            line-height:1.5;
+}
+
+.bottom{
+        display:flex;
+            justify-content:space-between;
+                align-items:center;
+}
+
+.price{
+        font-size:24px;
+            font-weight:bold;
+}
+
+.btn{
+        padding:10px 18px;
+            border:none;
+                border-radius:25px;
+                    background:white;
+                        color:#ff5e62;
+                            font-weight:bold;
+                                cursor:pointer;
+                                    transition:0.3s;
+}
+
+.btn:hover{
+        background:#ffe5e5;
+}
+
+@media(max-width:768px){
+        .card{
+                    width:90%;
+        }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heading">
+    <h1>🍔 Food Store</h1>
+        <div class="cart-box">
+                🛒 Cart Items: <span id="cartCount">0</span>
+                    </div>
+                    </div>
+
+                    <div class="container">
+
+                        <div class="card">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800" alt="Burger">
+                                        <div class="content">
+                                                    <span class="tag">BEST SELLER</span>
+                                                                <h2>Cheese Burger</h2>
+                                                                            <p>Juicy burger loaded with cheese and fresh vegetables.</p>
+                                                                                        <div class="bottom">
+                                                                                                        <span class="price">₹499</span>
+                                                                                                                        <button class="btn" onclick="addToCart('Cheese Burger')">Add to Cart</button>
+                                                                                                                                    </div>
+                                                                                                                                            </div>
+                                                                                                                                                </div>
+
+                                                                                                                                                    <div class="card">
+                                                                                                                                                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800" alt="Pizza">
+                                                                                                                                                                    <div class="content">
+                                                                                                                                                                                <span class="tag">POPULAR</span>
+                                                                                                                                                                                            <h2>Italian Pizza</h2>
+                                                                                                                                                                                                        <p>Freshly baked pizza with extra cheese toppings.</p>
+                                                                                                                                                                                                                    <div class="bottom">
+                                                                                                                                                                                                                                    <span class="price">₹699</span>
+                                                                                                                                                                                                                                                    <button class="btn" onclick="addToCart('Pizza')">Add to Cart</button>
+                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                                                                                                <div class="card">
+                                                                                                                                                                                                                                                                                        <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800" alt="Pasta">
+                                                                                                                                                                                                                                                                                                <div class="content">
+                                                                                                                                                                                                                                                                                                            <span class="tag">NEW</span>
+                                                                                                                                                                                                                                                                                                                        <h2>White Sauce Pasta</h2>
+                                                                                                                                                                                                                                                                                                                                    <p>Creamy pasta served with herbs and vegetables.</p>
+                                                                                                                                                                                                                                                                                                                                                <div class="bottom">
+                                                                                                                                                                                                                                                                                                                                                                <span class="price">₹549</span>
+                                                                                                                                                                                                                                                                                                                                                                                <button class="btn" onclick="addToCart('Pasta')">Add to Cart</button>
+                                                                                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                                                                                                        </div>
+
+                                                                                                                                                                                                                                                                                                                                                                                                            <div class="card">
+                                                                                                                                                                                                                                                                                                                                                                                                                    <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800" alt="Chicken">
+                                                                                                                                                                                                                                                                                                                                                                                                                            <div class="content">
+                                                                                                                                                                                                                                                                                                                                                                                                                                        <span class="tag">SPECIAL</span>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    <h2>Grilled Chicken</h2>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p>Perfectly grilled chicken with spicy seasoning.</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <div class="bottom">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <span class="price">₹799</span>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <button class="btn" onclick="addToCart('Chicken')">Add to Cart</button>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </div>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </div>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <script>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    let count = 0;
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    function addToCart(item){
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            count++;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                document.getElementById("cartCount").innerText = count;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    alert(item + " added to cart successfully!");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </script>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+        }
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
